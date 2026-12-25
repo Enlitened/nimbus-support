@@ -2,24 +2,29 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dawn Weather: Rain Today | Support</title>
-<meta name="description" content="Help with Dawn Weather: Rain Today on iPhone, iPad and Apple Watch: saved places, the next hour of rain, your plans, widgets and removing your data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dawn Weather: Rain Today | Will it rain on your plans?</title>
+<meta name="description" content="Dawn checks the forecast against your run, the school pickup and the washing, and says when a better time is close. Free for iPhone, iPad and Apple Watch in Australia.">
 <link rel="icon" href="icon-256.png">
 <link rel="canonical" href="https://enlitened.github.io/nimbus-support/">
 <meta name="google-site-verification" content="SEoceQq78j0Gy8g8P2wMha72T9RkY5-7OUBrDHiyP6U" />
 <meta name="apple-itunes-app" content="app-id=6819884962">
-<meta property="og:title" content="Dawn Weather: Rain Today">
-<meta property="og:description" content="Australian weather, explained for your day. Free on the App Store.">
-<meta property="og:image" content="https://enlitened.github.io/nimbus-support/icon-256.png">
+<meta name="theme-color" content="#0f1b3a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Will it rain on the washing?">
+<meta property="og:description" content="Dawn checks the forecast against your plans and finds a better time. Free for iPhone, iPad and Apple Watch in Australia.">
+<meta property="og:image" content="https://enlitened.github.io/nimbus-support/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://enlitened.github.io/nimbus-support/">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Dawn Weather: Rain Today",
   "description": "Australian weather, explained for your day: the next hour of rain, a 24-hour timeline, and whether your plans look good, OK or poor.",
-  "operatingSystem": "iOS, iPadOS, watchOS",
+  "operatingSystem": "iOS 18, iPadOS 18, watchOS 11",
   "applicationCategory": "WeatherApplication",
   "url": "https://apps.apple.com/au/app/dawn-weather-rain-today/id6819884962",
   "image": "https://enlitened.github.io/nimbus-support/icon-256.png",
@@ -27,83 +32,146 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD", "eligibleRegion": { "@type": "Country", "name": "AU" } }
 }
 </script>
-<style>
-  :root {
-    --ground: #f3f6fa; --surface: #ffffff; --ink: #0f1b3a;
-    --muted: #4f5d72; --line: #dbe3ec; --accent: #27445c;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #0f1b3a; --surface: #16244a; --ink: #eef3f8;
-      --muted: #a9bccb; --line: #263760; --accent: #99cee5;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--ground); color: var(--ink);
-    font: 16px/1.65 ui-sans-serif, -apple-system, system-ui, "Helvetica Neue", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 640px; margin: 0 auto; padding: 72px 24px 96px; }
-  h1 { font-size: 2.2rem; letter-spacing: -.02em; margin: 0 0 6px; }
-  h2 { font-size: 1.15rem; margin: 40px 0 8px; }
-  p { margin: 0 0 14px; }
-  p.lede { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
-  a { color: var(--accent); }
-  ol, ul { margin: 0 0 14px; padding-left: 22px; color: var(--muted); }
-  li { margin-bottom: 6px; }
-  dt { font-weight: 600; margin-top: 22px; }
-  dd { margin: 4px 0 0; color: var(--muted); }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin: 28px 0 0; }
-  .icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin-bottom: 24px; }
-  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-  .more-apps h2 { font-size: .95rem; margin: 0 0 6px; color: var(--ink); }
-  .more-apps ul { list-style: none; margin: 0 0 22px; padding: 0; font-size: .85rem; line-height: 1.5; }
-  .more-apps li { margin: 3px 0; }
-</style>
+<link rel="stylesheet" href="dawn.css">
+<link rel="modulepreload" href="forecast.js">
+<script type="module" src="dawn.js"></script>
 </head>
 <body>
-<main>
-  <img class="icon" src="icon-256.png" alt="">
-  <h1>Dawn Weather: Rain Today</h1>
-  <p class="lede">Australian weather, explained for your day. On iPhone, iPad and Apple Watch, with forecasts from Apple Weather.</p>
-  <p><a href="https://apps.apple.com/au/app/dawn-weather-rain-today/id6819884962?pt=129383521&amp;ct=web_home"><strong>Get Dawn on the App Store</strong></a>: free, in Australia.</p>
+<a class="skip" href="#more">Skip to what Dawn does</a>
 
-  <div class="card">
-    <p><strong>Need help?</strong> Email <a href="mailto:csergay@gmail.com">csergay@gmail.com</a>. Please say which screen you were on, roughly when it happened, and which device you're using. Please don't include your home address.</p>
-    <p>For a problem with the app itself, you can attach the diagnostic report: in Dawn, open <strong>Settings › Privacy and support › Diagnostic report</strong> and share it. It never contains your location, places or searches.</p>
+<section class="hero" data-grade="ok" aria-labelledby="question">
+  <div class="sky" aria-hidden="true">
+    <picture>
+      <source media="(orientation: portrait)" srcset="assets/first-light-tall.webp">
+      <img src="assets/first-light-wide.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas></canvas>
   </div>
 
-  <h2>Getting started</h2>
-  <ol>
-    <li>Choose <strong>Use my location</strong>, or search for an Australian suburb to add a place. You can save up to five places, and none of them needs background location.</li>
-    <li>Swipe between <strong>Now</strong>, <strong>Day</strong> and <strong>Week</strong>. Hold the timeline on Now to see any hour of the next day play out.</li>
-    <li>Add your plans under <strong>Your day</strong> on Now, or in <strong>Settings › Your plans</strong> (a morning run, the school pickup, washing on the line), and Dawn says whether each looks good, OK or poor, and when a better time is close.</li>
-  </ol>
+  <header class="bar">
+    <a class="name" href="./"><img src="icon-256.png" alt="" width="36" height="36">Dawn</a>
+    <nav aria-label="Dawn">
+      <a href="support.html">Help</a>
+      <a class="get" href="https://apps.apple.com/au/app/dawn-weather-rain-today/id6819884962?pt=129383521&amp;ct=web_home">Get the app</a>
+    </nav>
+  </header>
 
-  <h2>Questions</h2>
-  <dl>
-    <dt>Why don't I see the next hour minute by minute?</dt>
-    <dd>Apple Weather only offers minute-by-minute rain for some areas. Where it doesn't, Dawn shows the hourly chance of rain instead and says so.</dd>
-    <dt>Where do the forecasts come from?</dt>
-    <dd>Every forecast comes from Apple Weather, requested by your iPhone or Apple Watch. Forecasts can be wrong and showers can be missed.</dd>
-    <dt>Does Dawn send weather warnings?</dt>
-    <dd>Dawn shows severe-weather warnings for the place you're viewing when its forecast updates, but it doesn't monitor for new warnings or alert you to them. For severe weather and emergencies, follow official warnings from the Bureau of Meteorology and your state's emergency services.</dd>
-    <dt>Widgets</dt>
-    <dd>Touch and hold your Home Screen, tap Edit › Add Widget and choose Dawn. For the Lock Screen, touch and hold it, tap Customise and add a Dawn widget. Then touch and hold the widget, choose Edit Widget, and pick one of your saved places; widgets show saved places, not your current location. Open a place's Day forecast in Dawn once before using its widget. iOS decides how often widgets refresh, and opening Dawn updates them straight away. Tapping a widget opens Day for that place.</dd>
-    <dt>The rain Live Activity</dt>
-    <dd>When Dawn is open and Apple's next hour says rain will start soon, the countdown follows you to the Lock Screen and Dynamic Island. It ends when the rain is over. Dawn can't update it in the background, so once its forecast is ten minutes old it says it's out of date until you open Dawn again.</dd>
-    <dt>Siri and Shortcuts</dt>
-    <dd>Ask Siri “Will it rain soon in Dawn” or “How's my day in Dawn”, or find Dawn's actions in the Shortcuts app.</dd>
-    <dt>Apple Watch</dt>
-    <dd>The watch app shows the next walk and your plans, with complications for temperature, rain, daylight and your next plan. It fetches its own forecasts and works without your iPhone nearby. Your iPhone shares the place on screen, your plans, walking preferences and theme with it.</dd>
-    <dt>The morning message and the calendar check</dt>
-    <dd>Both are optional and off until you turn them on in <strong>Settings › Your plans</strong>. The morning message is one notification a day with the day's verdicts. The calendar check reads today's and tomorrow's events on your iPhone to judge the outdoor ones; event details are never stored or sent.</dd>
-    <dt>Removing your data</dt>
-    <dd>In Dawn, choose <strong>Settings › Remove my places and data</strong>. It erases your places, current area, plans, pending morning messages and stored forecasts on this iPhone, even offline. Your Apple Watch forgets them the next time it hears from your iPhone. Deleting the app removes everything else Dawn stored.</dd>
-  </dl>
+  <div class="answer">
+    <h1 id="question">Will it rain on <span class="ask">the washing</span>?</h1>
+    <p class="verdict">
+      <strong>Your 10 am washing is OK, but showers possible.</strong>
+      <span class="why">30% chance of rain around 1 pm.</span>
+      <span class="next">Hang it out at 8 am instead: 10% chance of rain.</span>
+      <button class="move" type="button" value="480">Move it to 8 am</button>
+    </p>
+    <p class="said" role="status"></p>
+  </div>
 
-  <footer>
+  <div class="day">
+    <fieldset class="plans">
+      <legend>Choose a plan</legend>
+      <label><input type="radio" name="plan" value="washing" autocomplete="off" checked><span>Washing</span></label>
+      <label><input type="radio" name="plan" value="run" autocomplete="off"><span>Run</span></label>
+      <label><input type="radio" name="plan" value="ride" autocomplete="off"><span>Ride</span></label>
+      <label><input type="radio" name="plan" value="lunch" autocomplete="off"><span>Lunch outside</span></label>
+      <label><input type="radio" name="plan" value="pickup" autocomplete="off"><span>School pickup</span></label>
+      <label><input type="radio" name="plan" value="walk" autocomplete="off"><span>Dog walk</span></label>
+    </fieldset>
+    <div class="chart">
+      <label class="hidden" for="start">When the plan starts</label>
+      <input class="hidden" id="start" type="range" min="300" max="1080" step="30" value="600" autocomplete="off">
+      <div class="bars" aria-hidden="true"></div>
+      <div class="band" aria-hidden="true"></div>
+      <div class="playhead" aria-hidden="true"></div>
+      <span class="handle" aria-hidden="true">10 am</span>
+      <div class="hours" aria-hidden="true"></div>
+    </div>
+    <div class="under">
+      <p><span>Drag the plan through the day. The bars are each hour’s chance of rain.</span> Sample weather for Sydney.</p>
+      <button class="play" type="button">Play it out</button>
+    </div>
+  </div>
+</section>
+
+<main id="more">
+  <section class="idea">
+    <h2>Dawn checks the weather for what you’re doing</h2>
+    <div>
+      <p>Tell Dawn what you do and when. It reads the hours you’ll be outside, says whether each plan looks good, OK or poor, gives the reason, and offers a better time if one is close.</p>
+      <p>When nothing close is better, it says that too.</p>
+      <p class="cta"><a class="get" href="https://apps.apple.com/au/app/dawn-weather-rain-today/id6819884962?pt=129383521&amp;ct=web_home">Get Dawn on the App Store</a><span>Free, in Australia</span></p>
+    </div>
+  </section>
+
+  <section class="limits">
+    <h2>What counts as good</h2>
+    <p>Each kind of plan has its own limits. For walks, you can set them yourself.</p>
+    <div class="table" role="region" aria-label="Limits for each plan" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Plan</th><th scope="col">Chance of rain</th><th scope="col">Feels like</th><th scope="col">Wind</th><th scope="col">Daylight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Walk</th><td>up to 30%</td><td>10 to 27°</td><td>up to 30 km/h</td><td>needed</td></tr>
+          <tr><th scope="row">Run</th><td>up to 30%</td><td>5 to 24°</td><td>up to 30 km/h</td><td class="any">any time</td></tr>
+          <tr><th scope="row">Ride</th><td>up to 20%</td><td>8 to 30°</td><td>up to 25 km/h</td><td>needed</td></tr>
+          <tr><th scope="row">School pickup or commute</th><td>up to 20%</td><td>36° or cooler</td><td>up to 50 km/h</td><td class="any">any time</td></tr>
+          <tr><th scope="row">Washing on the line</th><td>up to 20%, for four hours</td><td class="any">any</td><td class="any">any</td><td>needed</td></tr>
+          <tr><th scope="row">Outdoor meal</th><td>up to 20%</td><td>16 to 30°</td><td>up to 20 km/h</td><td class="any">any time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="screens">
+    <h2>The rest of the weather is there too</h2>
+    <ul>
+      <li>
+        <div class="phone"><img src="assets/now.webp" width="660" height="1309" loading="lazy" alt="Dawn’s Now screen: 22 degrees, moderate rain starting in about 12 minutes and easing by 1:22 pm, over a landscape with a storm cloud building behind the ranges."></div>
+        <h3>The next hour</h3>
+        <p>Rain minute by minute, where Apple Weather offers it. Where it doesn’t, Dawn shows the hourly chance and says so.</p>
+      </li>
+      <li>
+        <div class="phone"><img src="assets/day.webp" width="660" height="1309" loading="lazy" alt="Dawn’s Day screen: showers, a high of 23 and a low of 14, with rain and temperature on one chart."></div>
+        <h3>The day</h3>
+        <p>Rain and temperature on one chart, in four parts from morning to overnight, and the best time for a walk.</p>
+      </li>
+      <li>
+        <div class="phone"><img src="assets/week.webp" width="660" height="1309" loading="lazy" alt="Dawn’s Week screen: seven days, each with its chance of rain, its low and high, and its wet hours marked."></div>
+        <h3>The week</h3>
+        <p>Seven days, with the wet hours of each one marked, so you can plan around them.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="glance">
+    <div class="wrist">
+      <div class="watch"><img src="assets/watch-now.webp" width="410" height="502" loading="lazy" alt="Dawn on Apple Watch: 23 degrees in Sydney, 65% chance of rain, and a 3 pm school pickup marked wet."></div>
+      <div class="watch"><img src="assets/watch-plans.webp" width="410" height="502" loading="lazy" alt="Today’s plans on Apple Watch: 3 pm school pickup, wet, no drier time within an hour, take an umbrella or the car."></div>
+    </div>
+    <div>
+      <h2>On your wrist, on your Lock Screen</h2>
+      <p>The Apple Watch app fetches its own forecast, so it works without your iPhone nearby. There are widgets for the Home Screen, the Lock Screen and StandBy, and complications for rain, temperature, daylight and your next plan.</p>
+      <p>You can also ask Siri “Will it rain soon in Dawn”.</p>
+      <img class="widget" src="assets/widget.webp" width="1130" height="524" loading="lazy" alt="Dawn’s medium widget: Melbourne, 18 degrees, cooling to 13 by 2 am, chance of rain under 10%.">
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>Worth knowing</h2>
+    <dl>
+      <div><dt>Your places stay with you</dt><dd>No account, no ads and no tracking. Your location, calendar and notifications are each optional, and you can save five Australian places without sharing your location at all. <a href="privacy.html">Read the privacy policy</a></dd></div>
+      <div><dt>Forecasts come from Apple Weather</dt><dd>They can be wrong, and showers can be missed. When an hour isn’t in the forecast, Dawn says it can’t check yet.</dd></div>
+      <div><dt>Dawn is not a warning service</dt><dd>It shows severe-weather warnings when its forecast updates, but doesn’t watch for new ones. In severe weather, follow the Bureau of Meteorology and your state’s emergency services.</dd></div>
+      <div><dt>What you need</dt><dd>An iPhone or iPad with iOS or iPadOS 18, or an Apple Watch with watchOS 11, and the Australian App Store.</dd></div>
+    </dl>
+  </section>
+
+  <section class="help" id="help">
+    <h2>Need help?</h2>
+    <p>The <a href="support.html">help page</a> covers places, plans, widgets, Siri and removing your data. Or email <a href="mailto:csergay@gmail.com">csergay@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer>
     <!-- more-apps -->
     <nav class="more-apps" aria-label="More apps by Colin Sergay">
       <h2>More apps by Colin Sergay</h2>
@@ -123,8 +191,7 @@
       </ul>
     </nav>
     <!-- /more-apps -->
-    <a href="privacy.html">Privacy Policy</a> · © 2026 Colin Sergay · Weather data from Apple Weather
-  </footer>
-</main>
+    <p><a href="support.html">Help</a> <a href="privacy.html">Privacy policy</a> <span>© 2026 Colin Sergay. Weather data from Apple Weather.</span></p>
+</footer>
 </body>
 </html>
